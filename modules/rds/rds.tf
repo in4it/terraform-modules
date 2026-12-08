@@ -39,9 +39,7 @@ resource "aws_db_instance" "rds" {
     ignore_changes = [snapshot_identifier]
   }
 
-  tags = {
-    Name = var.name
-  }
+  tags = merge(var.tags, { Name = var.name })
 }
 
 data "aws_rds_engine_version" "rds_version" {
