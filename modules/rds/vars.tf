@@ -119,3 +119,15 @@ variable "monitoring_interval" {
     error_message = "Invalid monitoring_interval. Allowed values: 0, 1, 5, 10, 15, 30, 60."
   }
 }
+
+variable "tags" {
+  description = "Extra tags for the DB instance (Name is always set to var.name)"
+  type        = map(string)
+  default     = {}
+}
+
+variable "kms_key_policy" {
+  description = "Key policy JSON for the RDS KMS key (e.g. to allow AWS Backup cross-account copies). null keeps the AWS default policy"
+  type        = string
+  default     = null
+}

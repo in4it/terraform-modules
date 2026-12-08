@@ -3,6 +3,7 @@ resource "aws_kms_key" "rds" {
   description             = "KMS RDS key"
   deletion_window_in_days = 30
   enable_key_rotation     = true
+  policy                  = var.kms_key_policy
 }
 resource "aws_kms_alias" "rds" {
   count         = var.at_rest_encryption ? 1 : 0
